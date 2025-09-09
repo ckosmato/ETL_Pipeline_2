@@ -12,7 +12,7 @@ Script Purpose:
 DROP TABLE IF EXISTS sales_transactions;
 CREATE TABLE sales_transactions (
 	transaction_id VARCHAR(50),
-	customer_id VARCHAR(50),
+	customer_id VARCHAR(50) PRIMARY KEY,
 	product_id VARCHAR(50),
 	product_name VARCHAR(50),
 	quantity  NUMERIC(10,2),
