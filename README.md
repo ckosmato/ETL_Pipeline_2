@@ -23,7 +23,7 @@ Through this project, I gained hands-on experience with:
 ## Folder Structure
 
 ```
-Data%20&%20AI%20-%20Week%201/
+Data_AI_Week_1/
 ├─ dataset/          
 ├─ docs/
 ├─ logs/             
@@ -56,7 +56,7 @@ Data%20&%20AI%20-%20Week%201/
 
 ### 1. Clone the Repository
 ```bash
-git clone https://platform.zone01.gr/git/ckosmato/Data%20&%20AI%20-%20Week%201
+git clone https://platform.zone01.gr/git/ckosmato/ Data_AI_Week_1
 cd weather-etl
 ```
 
