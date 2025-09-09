@@ -72,5 +72,6 @@ def transform(df):
         df = df.drop(df[df.transaction_date < '01.01.2025'].index)
 
         return df
-    except Exception as e:
+    except Exception:
         logger.error(traceback.format_exc())
+        return None
