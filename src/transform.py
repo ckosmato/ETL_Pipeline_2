@@ -17,7 +17,6 @@ Key transformations include:
 import pandas as pd
 import numpy as np
 import logging
-import traceback
 
 
 logger = logging.getLogger(__name__)
@@ -76,4 +75,4 @@ def transform(df):
         return df
     except Exception as e:
         logger.error(f"transform failed: {e}")
-        raise Exception(f"Transformation failed: {e}") from None
+        raise Exception(f"Transformation failed: {e}")

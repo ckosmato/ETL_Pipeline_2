@@ -27,13 +27,13 @@ def load(df, database, db_password):
         logger.info(f"Loaded {len(df)} rows into database successfully")
 
     except sa.exc.IntegrityError as e:
-        logger.error(f"Database error: {e.orig}")
-        raise Exception(f"Database error: {e.orig}") from None
+        logger.error(f"Database error: {e}")
+        raise Exception(f"Database error: {e}")
 
     except sa.exc.SQLAlchemyError as e:
         logger.error(f"Database error: {e}")
-        raise Exception(f"Database error: {e}") from None
+        raise Exception(f"Database error: {e}")
 
     except Exception as e:
         logger.error(f"Loading failed: {e}")
-        raise Exception(f"Loading failed: {e}") from None
+        raise Exception(f"Loading failed: {e}")

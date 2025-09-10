@@ -20,22 +20,18 @@ def extract(filepath):
 
         if len(df) == 0:
             logger.error(f"CSV file has headers but no rows: {filepath}")
-            raise ValueError(f"CSV file is empty: {filepath}") from None
+            raise ValueError(f"CSV file is empty: {filepath}")
 
         return df
 
     except FileNotFoundError:
         logger.error(f"File not found: {filepath}")
-        raise FileNotFoundError(f"File not found: {filepath}") from None
+        raise FileNotFoundError(f"File not found: {filepath}")
 
     except pd.errors.EmptyDataError:
         logger.error(f"CSV file is empty: {filepath}")
-        raise ValueError(f"CSV file is empty: {filepath}") from None
+        raise ValueError(f"CSV file is empty: {filepath}")
 
     except pd.errors.ParserError:
         logger.error(f"Failed to parse CSV file: {filepath}")
-        raise ValueError(f"Failed to parse CSV file: {filepath}") from None
-
-    except Exception as e:
-        logger.error(f"Extraction failed: {e}")
-        raise Exception(f"Extraction failed: {e}") from None
+        raise ValueError(f"Failed to parse CSV file: {filepath}")
