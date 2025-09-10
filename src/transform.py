@@ -24,7 +24,9 @@ logger = logging.getLogger(__name__)
 
 
 def transform(df):
+
     try:
+
         # Dropping Duplicates and Nulls in unsalvable data
         df = df.drop_duplicates()
 
@@ -72,6 +74,6 @@ def transform(df):
         df = df.drop(df[df.transaction_date < '01.01.2025'].index)
 
         return df
-    except Exception:
-        logger.error(traceback.format_exc())
-        return None
+    except Exception as e:
+        logger.error(f"transform failed: {e}")
+        raise Exception(f"Transformation failed: {e}") from None

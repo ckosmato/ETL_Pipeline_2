@@ -7,11 +7,10 @@ and runs the ETL pipeline.
 """
 
 import logging
-import traceback
 from src.utils.logger import setup_logging
 from src.utils.config import Configurator
 from src.extract import extract
-from src.transfrom import transform
+from src.transform import transform
 from src.load import load
 
 
@@ -38,7 +37,7 @@ def main():
 
     except Exception:
         logger.error("Unexpected error in ETL pipeline")
-        logger.error(traceback.format_exc())
+        raise
 
 
 if __name__ == '__main__':
