@@ -36,6 +36,10 @@ Data_AI_Week_1/
 │  └─ utils/
 │     ├─ config.py
 │     └─ logger.py
+├─ tests/
+│  ├─ test_extract.py
+│  ├─ test_transform.py
+│  ├─ test_load.py
 ├─ config.env         
 ├─ main.py
 ├─ LICENSE        
