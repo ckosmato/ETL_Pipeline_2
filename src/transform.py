@@ -73,6 +73,15 @@ def transform(df):
         df = df.drop(df[df.transaction_date < '01.01.2025'].index)
 
         return df
+
+    except KeyError as e:
+        logger.error(f"Missing required column: {e}")
+        raise
+
+    except TypeError as e:
+        logger.error(f"Type error in transformation: {e}")
+        raise
+
     except Exception as e:
-        logger.error(f"transform failed: {e}")
-        raise Exception(f"Transformation failed: {e}")
+        logger.error(f"Unexpected transformation error: {e}")
+        raise RuntimeError("Transformation failed") from e
