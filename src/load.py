@@ -36,4 +36,4 @@ def load(df, database, db_password):
 
     except Exception as e:
         logger.error(f"Loading failed: {e}")
-        raise Exception(f"Loading failed: {e}")
+        raise RuntimeError("Loading failed") from e
