@@ -15,7 +15,6 @@ Key transformations include:
 """
 
 import pandas as pd
-import numpy as np
 import logging
 
 
@@ -45,15 +44,10 @@ def transform(df):
         # Dropping remaining nulls if for example two of the three columns are nulls
         df = df.dropna(subset=['quantity', 'price_per_unit', 'total_price'])
 
-        # Correcting quantity in columns where there is an outlier
-        condition = df['quantity'] > 20.0
-        correct = df['total_price'] / df['price_per_unit']
-        df['quantity'] = np.where(condition, correct, df['quantity'])
-
-        # Correcting total price in columns where there is an outlier
-        condition = df['total_price'] != df['price_per_unit'] * df['quantity']
-        correct = df['price_per_unit'] * df['quantity']
-        df['total_price'] = np.where(condition, correct, df['total_price'])
+        # Dropping quantity in columns where there is an outlier
+        df['outlier_flag'] = (
+            (df['total_price'].round(2) !=
+             (df['price_per_unit'] * df['quantity']).round(2)))
 
         # Round up numbers to be in correct format for analysis
         df['quantity'] = df['quantity'].round(2)

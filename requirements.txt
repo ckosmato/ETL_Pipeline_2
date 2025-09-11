@@ -1,6 +1,5 @@
 # Core dependencies
 pandas
-numpy
 sqlalchemy
 psycopg2
 python-dotenv
