@@ -24,49 +24,44 @@ logger = logging.getLogger(__name__)
 def transform(df):
 
     try:
-
-        # Dropping Duplicates and Nulls in unsalvable data
-        df = df.drop_duplicates()
-
-        df = df.dropna(subset=['quantity', 'price_per_unit',
-                               'total_price'], how='all')
+        clean_df = df.copy()
+        # Dropping Duplicates
+        clean_df = clean_df.drop_duplicates()
 
         # Fill in nulls with aggregation of data
-        df['total_price'] = df['total_price'].fillna(
-            df['quantity'] * df['price_per_unit'])
+        clean_df['total_price'] = clean_df['total_price'].fillna(
+            clean_df['quantity'] * clean_df['price_per_unit'])
 
-        df['price_per_unit'] = df['price_per_unit'].fillna(
-            df['total_price'] / df['quantity'])
+        clean_df['price_per_unit'] = clean_df['price_per_unit'].fillna(
+            clean_df['total_price'] / clean_df['quantity'])
 
-        df['quantity'] = df['quantity'].fillna(
-            df['total_price'] / df['price_per_unit'])
+        clean_df['quantity'] = clean_df['quantity'].fillna(
+            clean_df['total_price'] / clean_df['price_per_unit'])
 
-        # Dropping remaining nulls if for example two of the three columns are nulls
-        df = df.dropna(subset=['quantity', 'price_per_unit', 'total_price'])
-
-        # Dropping quantity in columns where there is an outlier
-        df['outlier_flag'] = (
-            (df['total_price'].round(2) !=
-             (df['price_per_unit'] * df['quantity']).round(2)))
+        # Flagging rows in columns where there is an unmatch value or duplicate transaction_ids
+        clean_df['needs_review'] = (
+            (clean_df['total_price'].round(2) !=
+             (clean_df['price_per_unit'] * clean_df['quantity']).round(2)) | (clean_df.duplicated('transaction_id')))
 
         # Round up numbers to be in correct format for analysis
-        df['quantity'] = df['quantity'].round(2)
-        df['price_per_unit'] = df['price_per_unit'].round(2)
-        df['total_price'] = df['total_price'].round(2)
+        clean_df['quantity'] = clean_df['quantity'].round(2)
+        clean_df['price_per_unit'] = clean_df['price_per_unit'].round(2)
+        clean_df['total_price'] = clean_df['total_price'].round(2)
 
         # Validating product name by normalization
-        df['product_name'] = df['product_name'].astype(
+        clean_df['product_name'] = clean_df['product_name'].astype(
             str).str.strip().str.lower().str.capitalize()
 
         # Transforming date to correct format and dropping invalid dates
-        date1 = pd.to_datetime(df['transaction_date'],
+        date1 = pd.to_datetime(clean_df['transaction_date'],
                                errors='coerce', format='%Y-%m-%d')
-        date2 = pd.to_datetime(df['transaction_date'],
+        date2 = pd.to_datetime(clean_df['transaction_date'],
                                errors='coerce', format='%d/%m/%Y')
-        df['transaction_date'] = date1.fillna(date2)
-        df = df.drop(df[df.transaction_date < '01.01.2025'].index)
+        clean_df['transaction_date'] = date1.fillna(date2)
+        clean_df = clean_df.drop(
+            clean_df[clean_df.transaction_date < '01.01.2025'].index)
 
-        return df
+        return clean_df
 
     except KeyError as e:
         logger.error(f"Missing required column: {e}")

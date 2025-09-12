@@ -4,6 +4,7 @@ import pytest
 
 
 df = pd.DataFrame({
+    "transaction_id": ["test1", "test2", "test3", "test1", "test5", "test6"],
     "customer_id": ["CUST001", "CUST002", "CUST003", "CUST001", "CUST005", "CUST006"],
     "product_name": ["Monitor", " Tablet", "PRINTER", "Monitor", "Printer", "Tablet"],
     "quantity": [12.0, None, 2.0, 12.0, 2.0, 9999.0],
@@ -13,13 +14,14 @@ df = pd.DataFrame({
 })
 
 df_clean = pd.DataFrame({
+    "transaction_id": ["test1", "test2", "test3", "test6"],
     "customer_id": ["CUST001", "CUST002", "CUST003", "CUST006"],
     "product_name": ["Monitor", "Tablet", "Printer", "Tablet"],
     "quantity": [12.0, 10.0, 2.0, 9999.0],
     "price_per_unit": [100.0, 150.0, 250.0, 200.0],
     "total_price": [1200.0, 1500.0, 500.0, 200.00],
     "transaction_date": pd.to_datetime(["2025-03-09", "2025-09-23", "2025-08-21", "2025-02-06"]),
-    "outlier_flag": [False, False, False, True]
+    "needs_review": [False, False, False, True]
 })
 
 df_missing_col = pd.DataFrame({

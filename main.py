@@ -27,12 +27,12 @@ def main():
         logger.info(f'Extraction finished. Rows extracted: {len(df)}')
 
         logger.info('Starting transformation of extracted data')
-        df = transform(df)
+        clean_df = transform(df)
         logger.info(
-            f'Transformation finished. Rows after transform: {len(df)}')
+            f'Transformation finished. Rows after transform: {len(clean_df)}')
 
         logger.info('Starting loading of transformed data into database')
-        load(df, config.database, config.password)
+        load(clean_df, config.database, config.password)
         logger.info('Loading finished successfully')
 
     except Exception:
