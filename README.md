@@ -98,7 +98,6 @@ Example of a transformed `sales_transactions` table:
 
 - `pandas`
 - `SQLAlchemy`
-- `numpy`
 - `python-dotenv`
 - `psycopg2`
 
