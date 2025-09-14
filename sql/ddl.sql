@@ -9,15 +9,19 @@ Script Purpose:
 ===============================================================================
 */
 
+
 DROP TABLE IF EXISTS sales_transactions;
 CREATE TABLE sales_transactions (
-	transaction_id VARCHAR(50),
-	customer_id VARCHAR(50) PRIMARY KEY,
-	product_id VARCHAR(50),
+	id SERIAL PRIMARY KEY,
+	transaction_id VARCHAR(50) NOT NULL,
+	customer_id VARCHAR(50) NOT NULL,
+	product_id VARCHAR(50) NOT NULL,
 	product_name VARCHAR(50),
 	quantity  NUMERIC(10,2),
 	price_per_unit  NUMERIC(10,2),
 	total_price  NUMERIC(10,2),
-	transaction_date DATE
+	transaction_date DATE,
+	needs_review BOOLEAN
 );
+
 
